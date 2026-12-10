@@ -44,7 +44,8 @@ for word in word_list:
             audio = recognizer.record(source)
             text = recognizer.recognize_google(audio, language = "es-ES")
             client = deepl.DeepLClient(traductor)
-            result = client.translate_text(word, target_lang="EN-US")
+            idioma = input("A que idioma quieres traducir:")
+            result = client.translate_text(word, target_lang=idioma)
             print(result.text)
             print("Tu dijistes:", text)
 
